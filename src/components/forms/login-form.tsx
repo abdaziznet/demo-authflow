@@ -1,28 +1,29 @@
-'use client';
+"use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { useEffect } from 'react';
+import { useFormStatus } from "react-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useEffect } from "react";
 
-import { login, type FormState } from '@/lib/actions';
-import { useToast } from '@/hooks/use-toast';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { login, type FormState } from "@/lib/actions";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormMessage,
-} from '@/components/ui/form';
-import { Loader2 } from 'lucide-react';
+} from "@/components/ui/form";
+import { Loader2 } from "lucide-react";
+import React from "react";
 
 const loginSchema = z.object({
-  email: z.string().email('Please enter a valid email address.'),
-  password: z.string().min(1, 'Password is required.'),
+  email: z.string().email("Please enter a valid email address."),
+  password: z.string().min(1, "Password is required."),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -39,21 +40,21 @@ function SubmitButton() {
 
 export default function LoginForm() {
   const { toast } = useToast();
-  const initialState: FormState = { success: false, message: '' };
-  const [state, dispatch] = useFormState(login, initialState);
+  const initialState: FormState = { success: false, message: "" };
+  const [state, dispatch] = React.useActionState(login, initialState);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     },
   });
 
   useEffect(() => {
     if (state.message) {
       toast({
-        variant: state.success ? 'default' : 'destructive',
+        variant: state.success ? "default" : "destructive",
         description: state.message,
       });
     }

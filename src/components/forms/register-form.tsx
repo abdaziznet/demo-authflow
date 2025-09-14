@@ -1,35 +1,36 @@
-'use client';
+"use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { useEffect } from 'react';
+import { useFormStatus } from "react-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useEffect } from "react";
 
-import { register, type FormState } from '@/lib/actions';
-import { useToast } from '@/hooks/use-toast';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { register, type FormState } from "@/lib/actions";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormMessage,
-} from '@/components/ui/form';
-import { Loader2 } from 'lucide-react';
+} from "@/components/ui/form";
+import { Loader2 } from "lucide-react";
+import React from "react";
 
 const registerSchema = z
   .object({
-    name: z.string().min(2, 'Name must be at least 2 characters.'),
-    email: z.string().email('Please enter a valid email address.'),
-    password: z.string().min(8, 'Password must be at least 8 characters.'),
+    name: z.string().min(2, "Name must be at least 2 characters."),
+    email: z.string().email("Please enter a valid email address."),
+    password: z.string().min(8, "Password must be at least 8 characters."),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match.",
-    path: ['confirmPassword'],
+    path: ["confirmPassword"],
   });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -46,23 +47,23 @@ function SubmitButton() {
 
 export default function RegisterForm() {
   const { toast } = useToast();
-  const initialState: FormState = { success: false, message: '' };
-  const [state, dispatch] = useFormState(register, initialState);
+  const initialState: FormState = { success: false, message: "" };
+  const [state, dispatch] = React.useActionState(register, initialState);
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      name: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
   useEffect(() => {
     if (state.message) {
       toast({
-        variant: state.success ? 'default' : 'destructive',
+        variant: state.success ? "default" : "destructive",
         description: state.message,
       });
     }
